@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alzheimer Molekülleri</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 0; }
+        header { background: rgba(31, 78, 121, 0.9); color: white; padding: 20px; }
+        .page { padding: 30px; }
+        button { 
+            background: #1f4e79; color: white; border: none; 
+            padding: 12px 20px; margin: 5px; border-radius: 8px; 
+            cursor: pointer; font-size: 14px; transition: 0.3s; 
+        }
+        button:hover { background: #2f75b5; transform: translateY(-2px); }
+        button.active { background: #ffc107; color: black; font-weight: bold; }
+        
+        #achePage, #bacePage, #bbbPage { display: none; }
+        
+        .molecule-img { 
+            max-width: 80%; max-height: 600px; margin-top: 20px; 
+            border-radius: 10px; cursor: pointer; border: 3px solid #1f4e79; 
+            transition: transform 0.3s; 
+        }
+        .molecule-img:hover { transform: scale(1.02); }
+        .hint { color: #555; font-size: 0.9em; margin-top: 5px; font-style: italic; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; background: white; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: center; }
+        th { background: #1f4e79; color: rgba(38, 0, 255, 0.91); }
+        
+        /* Nöron arka planı */
+        #homePage {
+            background-image: url('1.jpg'); /* Nöron görselinin yolu */
+            background-size: cover;
+            background-position: center;
+            color: rgba(255, 255, 255, 0.944);
+            height: 100vh; /* Tam sayfa yüksekliği */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Genel stil güncellemeleri */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            border: none;
+            outline: none;
+        }
+
+        #sidebar {
+            width: 260px;
+            background: rgba(31, 78, 121, 0.9);
+            color: white;
+            height: 100vh;
+            padding: 20px;
+            position: fixed;
+            overflow-y: auto;
+        }
+
+        #main {
+            margin-left: 300px;
+            padding: 30px;
+            width: calc(100% - 340px);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="sidebar">
+    <h2>DevaDock</h2>
+    <input type="text" id="searchInput" placeholder="Molekül ara..." onkeyup="filterButtons()">
+    <button onclick="showAche()">AChE</button>
+    <button onclick="showBace()">BACE1</button>
+    <button onclick="showBBB()">BBB Geçenler</button>
+</div>
+
+<div id="main">
+    <div id="homePage" class="page" style="display:block;">
+        <h1>DevaDock</h1>
+        <h2>Biyoaktif Bileşik - Alzheimer Hedef Enzim Etkileşim Veri Tabanı</h2>
+        <div class="stats">Toplam 30 molekül incelendi, en iyi skor -7.68 ile Naringin.</div>
+    </div>
+
+    <div id="achePage" class="page">
+        <h2>AChE Molekülleri</h2>
+        <input type="text" id="searchInputAche" placeholder="Molekül ara..." onkeyup="filterButtonsAche()">
+        <div id="acheBtns">
+            <button onclick="showImage('acheImage', 'curcumin-ache.jpeg', this)">Curcumin</button>
+            <button onclick="showImage('acheImage', 'Quercitrin.png', this)">Quercitrin</button>
+            <button onclick="showImage('acheImage', 'apigenin-ache.jpeg', this)">Apigenin</button>
+            <button onclick="showImage('acheImage', 'Cinnamaldehyde.png', this)">Cinnamaldehyde</button>
+            <button onclick="showImage('acheImage', 'EGCG.png', this)">EGCG</button>
+            <button onclick="showImage('acheImage', 'Quercetin.png', this)">Quercetin</button>
+            <button onclick="showImage('acheImage', 'resveratrol-ache.jpeg', this)">Resveratrol</button>
+            <button onclick="showImage('acheImage', 'luteolin-ache.jpeg', this)">Luteolin</button>
+            <button onclick="showImage('acheImage', 'kaempferol-ache.jpeg', this)">Kaempferol</button>
+            <button onclick="showImage('acheImage', 'Rutin.png', this)">Rutin</button>
+            <button onclick="showImage('acheImage', 'Naringenin.png', this)">Naringenin</button>
+            <button onclick="showImage('acheImage', 'Hesperidin.png', this)">Hesperidin</button>
+            <button onclick="showImage('acheImage', 'Genistein.png', this)">Genistein</button>
+            <button onclick="showImage('acheImage', 'fisetin-ache.jpeg', this)">Fisetin</button>
+            <button onclick="showImage('acheImage', 'Baicalein.png', this)">Baicalein</button>
+            <button onclick="showImage('acheImage', 'myricetin-ache.jpeg', this)">Myricetin</button>
+            <button onclick="showImage('acheImage', 'Catechin.png', this)">Catechin</button>
+            <button onclick="showImage('acheImage', 'RosmarinicAcid.png', this)">Rosmarinic Acid</button>
+            <button onclick="showImage('acheImage', 'FerulicAcid.png', this)">Ferulic Acid</button>
+            <button onclick="showImage('acheImage', 'ache-cafeic-acid.jpeg', this)">Caffeic Acid</button>
+            <button onclick="showImage('acheImage', 'elajik-a-ache.jpeg', this)">Ellagic Acid</button>
+            <button onclick="showImage('acheImage', 'gallic-acid-ache.jpeg', this)">Gallic Acid</button>
+            <button onclick="showImage('acheImage', 'chlorogenic-acid-ache.jpeg', this)">Chlorogenic Acid</button>
+            <button onclick="showImage('acheImage', 'floretin-acid-ache.jpeg', this)">Phloretin</button>
+            <button onclick="showImage('acheImage', 'PCoumaricAcid.png', this)">p-Coumaric Acid</button>
+            <button onclick="showImage('acheImage', 'SinapicAcid.png', this)">Sinapic Acid</button>
+            <button onclick="showImage('acheImage', 'naringin-ache.jpeg', this)">Naringin</button>
+            <button onclick="showImage('acheImage', 'ProtocatechuicAcid.png', this)">Protocatechuic Acid</button>
+            <button onclick="showImage('acheImage', 'VanillicAcid.png', this)">Vanillic Acid</button>
+            <button onclick="showImage('acheImage', 'SyringicAcid.png', this)">Syringic Acid</button>
+        </div>
+
+        <br><br>
+        <img id="acheImage" class="molecule-img" src="" alt="" onclick="openNewTab(this.src)">
+        <p class="hint" id="acheHint" style="display:none;">Resme tıklayarak tam boy görüntüleyin.</p>
+        <br><br>
+        <button onclick="goHome()">Ana Sayfa</button>
+    </div>
+
+    <!-- BACE1 SAYFASI -->
+    <div id="bacePage" class="page">
+        <h2>BACE1 Molekülleri</h2>
+        <input type="text" id="searchInputBace" placeholder="Molekül ara..." onkeyup="filterButtonsBace()">
+        <div id="baceBtns">
+            <button onclick="showImage('baceImage', 'Curcumin.png', this)">Curcumin</button>
+            <button onclick="showImage('baceImage', 'Quercitrin.png', this)">Quercitrin</button>
+            <button onclick="showImage('baceImage', 'Apigenin.png', this)">Apigenin</button>
+            <button onclick="showImage('baceImage', 'Cinnamaldehyde.png', this)">Cinnamaldehyde</button>
+            <button onclick="showImage('baceImage', 'EGCG.png', this)">EGCG</button>
+            <button onclick="showImage('baceImage', 'Quercetin.png', this)">Quercetin</button>
+            <button onclick="showImage('baceImage', 'Resveratrol.png', this)">Resveratrol</button>
+            <button onclick="showImage('baceImage', 'Luteolin.png', this)">Luteolin</button>
+            <button onclick="showImage('baceImage', 'Kaempferol.png', this)">Kaempferol</button>
+            <button onclick="showImage('baceImage', 'Rutin.png', this)">Rutin</button>
+            <button onclick="showImage('baceImage', 'Naringenin.png', this)">Naringenin</button>
+            <button onclick="showImage('baceImage', 'Hesperidin.png', this)">Hesperidin</button>
+            <button onclick="showImage('baceImage', 'Genistein.png', this)">Genistein</button>
+            <button onclick="showImage('baceImage', 'Fisetin.png', this)">Fisetin</button>
+            <button onclick="showImage('baceImage', 'Baicalein.png', this)">Baicalein</button>
+            <button onclick="showImage('baceImage', 'Myricetin.png', this)">Myricetin</button>
+            <button onclick="showImage('baceImage', 'Catechin.png', this)">Catechin</button>
+            <button onclick="showImage('baceImage', 'RosmarinicAcid.png', this)">Rosmarinic Acid</button>
+            <button onclick="showImage('baceImage', 'FerulicAcid.png', this)">Ferulic Acid</button>
+            <button onclick="showImage('baceImage', 'CaffeicAcid.png', this)">Caffeic Acid</button>
+            <button onclick="showImage('baceImage', 'elajik-a-bace1.jpeg', this)">Ellagic Acid</button>
+            <button onclick="showImage('baceImage', 'gallic-acid-bace.jpeg', this)">Gallic Acid</button>
+            <button onclick="showImage('baceImage', 'ChlorogenicAcid.png', this)">Chlorogenic Acid</button>
+            <button onclick="showImage('baceImage', 'Phloretin.png', this)">Phloretin</button>
+            <button onclick="showImage('baceImage', 'PCoumaricAcid.png', this)">p-Coumaric Acid</button>
+            <button onclick="showImage('baceImage', 'SinapicAcid.png', this)">Sinapic Acid</button>
+            <button onclick="showImage('baceImage', 'Naringin.png', this)">Naringin</button>
+            <button onclick="showImage('baceImage', 'ProtocatechuicAcid.png', this)">Protocatechuic Acid</button>
+            <button onclick="showImage('baceImage', 'VanillicAcid.png', this)">Vanillic Acid</button>
+            <button onclick="showImage('baceImage', 'SyringicAcid.png', this)">Syringic Acid</button>
+        </div>
+
+        <br><br>
+        <img id="baceImage" class="molecule-img" src="" alt="" onclick="openNewTab(this.src)">
+        <p class="hint" id="baceHint" style="display:none;">Resme tıklayarak tam boy görüntüleyin.</p>
+        <br><br>
+        <button onclick="goHome()">Ana Sayfa</button>
+    </div>
+
+       <!-- BBB SAYFASI -->
+    <div id="bbbPage" class="page">
+        <h2>BBB Geçen Moleküller</h2>
+        <button onclick="showImage('bbbImage', 'Curcumin.png', this)">isim 1</button>
+        <button onclick="showImage('bbbImage', 'Curcumin.png', this)">isim 2</button>
+        <!-- Diğer butonlarını buraya aynı şekilde ekleyebilirsin -->
+        <br><br>
+        <img id="bbbImage" class="molecule-img" src="" alt="" onclick="openNewTab(this.src)">
+        <p class="hint" id="bbbHint" style="display:none;">Resme tıklayarak tam boy görüntüleyin.</p>
+        <br><br>
+        <button onclick="goHome()">Ana Sayfa</button>
+    </div>
+<script>
+    function hidePages(){
+        document.getElementById("homePage").style.display="none";
+        document.getElementById("achePage").style.display="none";
+        document.getElementById("bacePage").style.display="none";
+        document.getElementById("bbbPage").style.display="none";
+    }
+
+    function showAche(){ hidePages(); document.getElementById("achePage").style.display="block"; }
+    function showBace(){ hidePages(); document.getElementById("bacePage").style.display="block"; }
+    function showBBB(){ hidePages(); document.getElementById("bbbPage").style.display="block"; }
+
+    function goHome(){
+        hidePages();
+        document.getElementById("homePage").style.display="block";
+        document.getElementById("acheImage").src = "";
+        document.getElementById("baceImage").src = "";
+        document.getElementById("acheHint").style.display = "none";
+        document.getElementById("baceHint").style.display = "none";
+    }
+
+    function showImage(targetId, imageName, btn){
+        const img = document.getElementById(targetId);
+        img.src = imageName;
+        if(targetId === 'acheImage') document.getElementById("acheHint").style.display = "block";
+        if(targetId === 'baceImage') document.getElementById("baceHint").style.display = "block";
+
+        // Aktif buton rengi
+        document.querySelectorAll('#acheBtns button, #baceBtns button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function openNewTab(url) {
+        if(url) window.open(url, '_blank');
+    }
+
+    function filterButtons() {
+        const input = document.getElementById("searchInput").value.toLowerCase();
+        document.querySelectorAll('#acheBtns button').forEach(btn => {
+            btn.style.display = btn.innerText.toLowerCase().includes(input) ? '' : 'none';
+        });
+    }
+
+    function filterButtonsAche() {
+        const input = document.getElementById("searchInputAche").value.toLowerCase();
+        document.querySelectorAll('#acheBtns button').forEach(btn => {
+            btn.style.display = btn.innerText.toLowerCase().includes(input) ? '' : 'none';
+        });
+    }
+
+    function filterButtonsBace() {
+        const input = document.getElementById("searchInputBace").value.toLowerCase();
+        document.querySelectorAll('#baceBtns button').forEach(btn => {
+            btn.style.display = btn.innerText.toLowerCase().includes(input) ? '' : 'none';
+        });
+    }
+</script>
+
+</body>
+</html>
